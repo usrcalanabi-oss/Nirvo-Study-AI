@@ -57,8 +57,36 @@ async function renderPapers(){
  }catch{$('scPaperList').innerHTML='<p class="suite-muted">This browser does not support local file storage. Try a recent browser.</p>'}
 }
 function renderAll(){renderTop();renderChapters();renderMistakes();renderDaily();renderAchievements()}
+
+const weightageData = {
+ history: [
+  ["Humanism","മാനവികത",3,false],
+  ["Liberty, Equality, Fraternity","സ്വാതന്ത്ര്യം സമത്വം സാഹോദര്യം",3,false],
+  ["Social Analysis: Through Sociological Imagination","സാമൂഹിക വിശകലനം: സാമൂഹ്യശാസ്ത്ര ഭാവനയിലൂടെ",2,false],
+  ["Wealth and the World","സമ്പത്തും ലോകവും",10,true],
+  ["Public Opinion in Democracy","പൊതുജനാഭിപ്രായം ജനാധിപത്യത്തിൽ",7,false],
+  ["Mass Movement for Freedom","സ്വാതന്ത്ര്യത്തിനായുള്ള ബഹുജന മുന്നേറ്റം",15,true],
+  ["The Glimpses of Free India","സ്വതന്ത്ര ഇന്ത്യയുടെ വർണ്ണത്തിളക്കം",5,false]
+ ],
+ geography: [
+  ["Weather and Climate","ദിനാന്തരീക്ഷസ്ഥിതിയും കാലാവസ്ഥയും",2,false],
+  ["Climatic Regions and Climate Change","കാലാവസ്ഥാമേഖലകളും കാലാവസ്ഥാമാറ്റവും",4,false],
+  ["From the Rainy Forests to the Land of Permafrost","മഴക്കാടുകളിൽ നിന്നും മഞ്ഞുറഞ്ഞ നാടുകളിലേക്ക്",13,true],
+  ["Consumer: Rights and Protection","ഉപഭോക്താവ്: അവകാശങ്ങളും സംരക്ഷണവും",2,false],
+  ["Money and Economy","പണവും സമ്പദ്‌വ്യവസ്ഥയും",12,true],
+  ["Changing the Earth","മാറുന്ന ഭൂമി",12,true]
+ ]
+};
+function renderWeightage(which='history'){
+ const panel=$('scWeightPanel');if(!panel)return;
+ const rows=weightageData[which]||weightageData.history;
+ panel.innerHTML=rows.map((r,i)=>'<article class="sc-weight-row '+(r[3]?'high':'')+'"><span class="sc-weight-num">'+String(i+1).padStart(2,'0')+'</span><div class="sc-weight-info"><b>'+esc(r[0])+'</b><small>'+esc(r[1])+'</small><span class="sc-weight-track"><i style="width:'+Math.max(8,r[2]/15*100)+'%"></i></span></div><div class="sc-weight-marks"><b>'+r[2]+'</b><small>MARKS</small>'+(r[3]?'<em>🔥 HIGH</em>':'')+'</div></article>').join('')+'<div class="sc-weight-sum">TOTAL '+rows.reduce((n,r)=>n+r[2],0)+' MARKS</div>';
+ document.querySelectorAll('[data-weight-tab]').forEach(b=>{const active=b.dataset.weightTab===which;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));});
+}
+
 function init(){
  if(!$('sslcCommand'))return;
+ document.querySelectorAll('[data-weight-tab]').forEach(b=>b.addEventListener('click',()=>renderWeightage(b.dataset.weightTab)));renderWeightage('history');
  $('scExamDate').min=today();$('scExamDate').onchange=()=>{d.examDate=$('scExamDate').value;save();renderTop()};
  $('scAddChapter').onclick=()=>{const name=$('scChapterName').value.trim();if(!name)return status('Enter a chapter name first.');d.chapters.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),subject:$('scChapterSubject').value,name,state:'pending'});$('scChapterName').value='';save();renderAll();status('Chapter added to your tracker.')};
  $('scChapterFilter').onchange=renderChapters;
