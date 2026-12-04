@@ -52,7 +52,7 @@ const videoSearches={
  motivation:'student motivation study discipline Malayalam or English',
  sports:'beginner football skills training tutorial'
 };
-function setVideoCategory(){
+function setVideoCategory(openOnYouTube=false){
  const category=$('videoCategory').value,v=videos[category]||videos.study;
  const query=videoSearches[category]||videoSearches.study;
  const searchUrl='https://www.youtube.com/results?search_query='+encodeURIComponent(query);
@@ -60,9 +60,10 @@ function setVideoCategory(){
  $('videoPreview').hidden=true;
  $('videoCaption').textContent=v.title+' · If playback is blocked, use “Open YouTube results”.';
  $('openVideoOnYouTube').href=searchUrl;
- $('openVideoOnYouTube').textContent='Open YouTube results ↗';
+ $('openVideoOnYouTube').textContent='Watch on YouTube ↗';
+ if(openOnYouTube) window.open(searchUrl,'_blank','noopener,noreferrer');
 }
-$('loadVideo').addEventListener('click',setVideoCategory);
+$('loadVideo').addEventListener('click',()=>setVideoCategory(true));
 $('videoCategory').addEventListener('change',()=>{$('videoCaption').textContent='Selected: '+$('videoCategory').selectedOptions[0].textContent+'. Tap Show recommendation to load it.';$('openVideoOnYouTube').href='https://www.youtube.com/results?search_query='+encodeURIComponent(videoSearches[$('videoCategory').value]||videoSearches.study)});
 function setSpotifyPlaylist(button){
  const id=button.dataset.playlist;
