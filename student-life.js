@@ -44,8 +44,37 @@ money:{id:'3la4371mRjM',title:'Budgeting and saving · Khan Academy'},
 motivation:{id:'g6BtbIiJ_rc',title:'A+ Student Mentality · Motivation2Study'},
 sports:{id:'JlqzSTigJ4Q',title:'5 effective beginner football skills · Unisport'}
 };
-$('loadVideo').addEventListener('click',()=>{const v=videos[$('videoCategory').value];$('lifeVideoFrame').src='https://www.youtube-nocookie.com/embed/'+v.id+'?rel=0';$('videoPreview').hidden=true;$('videoCaption').textContent=v.title});
-document.querySelectorAll('.life-music-choice').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.life-music-choice').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('spotifyFrame').src='https://open.spotify.com/embed/playlist/'+b.dataset.playlist+'?utm_source=generator&theme=0';$('spotifyPreview').hidden=true}));
+const videoSearches={
+ study:'study with me pomodoro lofi focus session',
+ science:'TED Ed science technology explained',
+ health:'beginner fitness healthy habits for students',
+ money:'Khan Academy budgeting saving money basics',
+ motivation:'student motivation study discipline Malayalam or English',
+ sports:'beginner football skills training tutorial'
+};
+function setVideoCategory(){
+ const category=$('videoCategory').value,v=videos[category]||videos.study;
+ const query=videoSearches[category]||videoSearches.study;
+ const searchUrl='https://www.youtube.com/results?search_query='+encodeURIComponent(query);
+ $('lifeVideoFrame').src='https://www.youtube-nocookie.com/embed/'+v.id+'?rel=0&playsinline=1';
+ $('videoPreview').hidden=true;
+ $('videoCaption').textContent=v.title+' · If playback is blocked, use “Open YouTube results”.';
+ $('openVideoOnYouTube').href=searchUrl;
+ $('openVideoOnYouTube').textContent='Open YouTube results ↗';
+}
+$('loadVideo').addEventListener('click',setVideoCategory);
+$('videoCategory').addEventListener('change',()=>{$('videoCaption').textContent='Selected: '+$('videoCategory').selectedOptions[0].textContent+'. Tap Show recommendation to load it.';$('openVideoOnYouTube').href='https://www.youtube.com/results?search_query='+encodeURIComponent(videoSearches[$('videoCategory').value]||videoSearches.study)});
+function setSpotifyPlaylist(button){
+ const id=button.dataset.playlist;
+ document.querySelectorAll('.life-music-choice').forEach(x=>{const active=x===button;x.classList.toggle('active',active);x.setAttribute('aria-pressed',String(active))});
+ $('spotifyFrame').src='https://open.spotify.com/embed/playlist/'+id+'?utm_source=generator&theme=0';
+ $('openSpotifyPlaylist').href='https://open.spotify.com/playlist/'+id;
+ $('spotifyPreview').hidden=true;
+ $('spotifyStatus').textContent='Playlist loaded. Press Play in the Spotify player. If it does not load, open Spotify directly.';
+}
+document.querySelectorAll('.life-music-choice').forEach(b=>b.addEventListener('click',()=>setSpotifyPlaylist(b)));
+const defaultMusic=document.querySelector('.life-music-choice.active')||document.querySelector('.life-music-choice');
+if(defaultMusic)setSpotifyPlaylist(defaultMusic);
 
 /* NIRVO Focus Studio: local-first timer, check-ins and reflection */
 const plusKey='nirvo-focus-studio-v1';let plus={day:'',habits:{},sessions:0,streak:0,lastDay:'',win:'',improve:''};
