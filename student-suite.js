@@ -43,9 +43,9 @@ function video(){
  const cls=$('suiteVideoClass').value,board=$('suiteVideoBoard').value,sub=$('suiteVideoSubject').value;
  const q=[board,cls,sub,'lesson explanation'].join(' ');
  $('suiteVideoCaption').textContent='Suggested search: '+q+'. You can also paste a video URL below to play a specific lesson here.';
- $('suiteVideoSearch').onclick=()=>{const query=encodeURIComponent(q);$('suiteVideoFrame').src='https://www.youtube.com/embed?listType=search&list='+query;status('Loading class-based YouTube results. If YouTube does not support embedded search, paste a video URL below.');};
+ $('suiteVideoSearch').onclick=()=>{const query=encodeURIComponent(q);const url='https://www.youtube.com/results?search_query='+query;window.open(url,'_blank','noopener,noreferrer');$('suiteVideoCaption').textContent='YouTube search opened for '+q+'. Choose a lesson on YouTube, then paste its URL below if you want to play it inside NIRVO.';status('Opened real YouTube search results in a new tab.');};
  $('suiteVideoLoad').onclick=()=>{const raw=$('suiteVideoUrl').value.trim();let id='';try{const u=new URL(raw);if(u.hostname.includes('youtu.be'))id=u.pathname.slice(1);else id=u.searchParams.get('v')||u.pathname.split('/').filter(Boolean).pop()}catch{}if(!/^[\w-]{11}$/.test(id)){status('Enter a valid YouTube video URL.');return}$('suiteVideoFrame').src='https://www.youtube-nocookie.com/embed/'+id;status('Video loaded inside NIRVO.')};
- $('suiteVideoSearch').addEventListener('click',()=>{});$('suiteVideoLoad').addEventListener('click',()=>{});
+
 }
 function init(){
  if(!$('studentSuite'))return;
