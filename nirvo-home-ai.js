@@ -8,9 +8,9 @@ function readProfile(){try{return JSON.parse(localStorage.getItem(profileKey)||'
 function selectedProfile(){
  const p=readProfile()||{},form=$('examForm');
  return {
-  name:p.name||form?.elements.name?.value||'',
-  cls:p.cls||form?.elements.class?.value||'Class 10',
-  board:p.board||form?.elements.board?.value||'Kerala State'
+  name:form?.elements.name?.value||p.name||'',
+  cls:form?.elements.class?.value||p.cls||'Class 10',
+  board:form?.elements.board?.value||p.board||'Kerala State'
  };
 }
 function renderWelcome(){
@@ -25,8 +25,8 @@ function syncSelectors(source){
  const cls=source?.cls||form?.elements.class?.value||smart?.value||chat?.value||'Class 10';
  const board=source?.board||form?.elements.board?.value||smartBoard?.value||chatBoard?.value||'Kerala State';
  if(form){if([...form.elements.class.options].some(o=>o.value===cls))form.elements.class.value=cls;if([...form.elements.board.options].some(o=>o.value===board))form.elements.board.value=board;}
- if(smart){if([...smart.options].some(o=>o.value===cls))smart.value=cls;if(smartBoard&&[...smartBoard.options].some(o=>o.value===board))smartBoard.value=board;smart.dispatchEvent(new Event('change'));}
- if(chat){if([...chat.options].some(o=>o.value===cls))chat.value=cls;if(chatBoard&&[...chatBoard.options].some(o=>o.value===board))chatBoard.value=board;chat.dispatchEvent(new Event('change'));}
+ if(smart){const changed=smart.value!==cls;if([...smart.options].some(o=>o.value===cls))smart.value=cls;if(smartBoard&&[...smartBoard.options].some(o=>o.value===board))smartBoard.value=board;if(changed)smart.dispatchEvent(new Event('change'));}
+ if(chat){const changed=chat.value!==cls;if([...chat.options].some(o=>o.value===cls))chat.value=cls;if(chatBoard&&[...chatBoard.options].some(o=>o.value===board))chatBoard.value=board;if(changed)chat.dispatchEvent(new Event('change'));}
  renderWelcome();
 }
 document.addEventListener('DOMContentLoaded',()=>{
@@ -58,11 +58,11 @@ document.addEventListener('DOMContentLoaded',()=>{
   if(!overlay)return;overlay.hidden=true;document.body.classList.remove('nirvo-focus-active');
   if(document.fullscreenElement)document.exitFullscreen?.().catch(()=>{});
  }
- start?.addEventListener('click',()=>setTimeout(()=>{
+ start?.addEventListener('click',()=>{
   const state=$('focusStatus')?.textContent||'';
-  if(state.includes('focus session')||state.includes('focus session.'))openFocus();
+  if(state.includes('You are in a focus session'))openFocus();
   else if(state.toLowerCase().includes('paused'))closeFocus();
- },60));
+ });
  exit?.addEventListener('click',closeFocus);
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay&&!overlay.hidden){/* Keep the focus room visible if browser fullscreen is exited. */}});
  document.addEventListener('fullscreenchange',()=>{if(overlay&&!overlay.hidden&&window.nirvoFocusSync)window.nirvoFocusSync()});
