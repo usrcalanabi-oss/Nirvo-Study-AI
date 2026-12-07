@@ -5,7 +5,9 @@ const map={
 'Class 7':['Mathematics','Basic Science','Social Science','English','Malayalam I','Malayalam II','Hindi','ICT','Arabic','Tamil','Kannada'],
 'Class 8':['Mathematics','Physics','Chemistry','Biology','Social Science','English','Malayalam I','Malayalam II','Hindi','ICT','Arabic','Tamil','Kannada'],
 'Class 9':['Mathematics','Physics','Chemistry','Biology','Social Science I','Social Science II','English','Malayalam I','Malayalam II','Hindi','ICT','Arabic','Tamil','Kannada'],
-'Class 10':['Mathematics','Physics','Chemistry','Biology','Social Science I','Social Science II','English','Malayalam I','Malayalam II','Hindi','ICT','Arabic','Tamil','Kannada']};
+'Class 10':['Mathematics','Physics','Chemistry','Biology','Social Science I','Social Science II','English','Malayalam I','Malayalam II','Hindi','ICT','Arabic','Tamil','Kannada'],
+'Class 11':['Mathematics','Physics','Chemistry','Biology','English','Computer Science','Economics','Malayalam','Hindi'],
+'Class 12':['Mathematics','Physics','Chemistry','Biology','English','Computer Science','Economics','Malayalam','Hindi']};
 const science=['Basic Science','Physics','Chemistry','Biology'],days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
 let data={marks:[],reviews:[],tasks:{},plan:null};try{data={...data,...JSON.parse(localStorage.getItem(key)||'{}')}}catch{}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -32,9 +34,8 @@ const chosen=[...$('smartSubjects').querySelectorAll('[aria-pressed="true"]')].m
 if(!chosen.length){alert('Select at least one subject.');return}
 let diagnostic=null;try{diagnostic=JSON.parse(localStorage.getItem('nirvo-last-quiz')||'null')}catch{}
 const diagnosticSubject=diagnostic?.subject==='Science'?'Basic Science':diagnostic?.subject==='Social Science'?(chosen.includes('Social Science I')?'Social Science I':chosen.includes('Social Science II')?'Social Science II':'Social Science'):diagnostic?.subject==='Malayalam'?(chosen.includes('Malayalam I')?'Malayalam I':'Malayalam II'):diagnostic?.subject;
-if(!diagnostic||diagnostic.grade!==$('smartClass').value||!chosen.includes(diagnosticSubject)){
-alert('Complete one five-question practice quiz for this class and one selected subject first. Your quiz result will help NIRVO start your study plan.');$('quiz').scrollIntoView({behavior:'smooth',block:'start'});return;
-}
+const validDiagnostic=diagnostic&&diagnostic.grade===$('smartClass').value&&chosen.includes(diagnosticSubject);
+
 const focusOne=$('scienceFocusOne').value,focusTwo=$('scienceFocusTwo').value;
 if(focusOne&&focusTwo&&focusOne===focusTwo){alert('Choose two different science subjects.');return}if(focusOne&&!chosen.includes(focusOne))chosen.push(focusOne);if(focusTwo&&!chosen.includes(focusTwo))chosen.push(focusTwo);
 const daily=Number($('smartHours').value),wake=min($('smartWake').value),schoolStart=min($('smartSchoolStart').value),schoolEnd=min($('smartSchoolEnd').value),workoutMinutes=Number($('smartWorkoutMinutes')?.value||0),workoutWhen=$('smartWorkoutWhen')?.value||'after',start=schoolEnd+35+(workoutMinutes&&workoutWhen==='after'?workoutMinutes+5:0),end=min($('smartBed').value)-35,morningAvailable=schoolStart-wake>=45,morningMinutes=morningAvailable?20:0,eveningDaily=Math.max(25,daily-morningMinutes);
@@ -47,7 +48,7 @@ const subject=m&&chosen.find(s=>s.toLowerCase()===m[1].trim().toLowerCase());
 if(subject)topics[subject].push(m[2].trim());else topics[chosen[0]].push(line);
 });
 chosen.forEach(s=>{if(!topics[s].length)topics[s]=['Revise key concepts','Complete textbook exercises']});
-const scores={};data.marks.forEach(m=>scores[m.subject]=m.got/m.max);scores[diagnosticSubject]=diagnostic.score/diagnostic.total;
+const scores={};data.marks.forEach(m=>scores[m.subject]=m.got/m.max);if(validDiagnostic&&diagnostic.total>0)scores[diagnosticSubject]=diagnostic.score/diagnostic.total;
 const priority=chosen.slice().sort((a,b)=>{const pa=(scores[a]??.75)-((focusOne===a||focusTwo===a)?0.2:0);const pb=(scores[b]??.75)-((focusOne===b||focusTwo===b)?0.2:0);return pa-pb}),idx={};chosen.forEach(s=>idx[s]=0);
 const count=Number($('smartDays').value),week=days.slice(0,count).map((day,d)=>{
 let clock=start,remaining=eveningDaily,tasks=[];
@@ -64,7 +65,7 @@ clock+=duration+10;remaining-=duration;
 }
 return {day,tasks};
 });
-data.plan={grade:$('smartClass').value,board:$('smartBoard').value,language:$('smartLanguage').value,subjects:chosen,daily,workoutMinutes,workoutWhen,week,diagnostic:{subject:diagnostic.subject,score:diagnostic.score,total:diagnostic.total}};
+data.plan={grade:$('smartClass').value,board:$('smartBoard').value,language:$('smartLanguage').value,subjects:chosen,daily,workoutMinutes,workoutWhen,week,diagnostic:validDiagnostic?{subject:diagnostic.subject,score:diagnostic.score,total:diagnostic.total}:null};
 data.tasks={};save();renderPlan();
 }
 function renderPlan(){
@@ -107,5 +108,6 @@ $('smartWebSearch').disabled=false;
 }
 $('smartWebSearch').addEventListener('click',search);$('smartWebQuery').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();search()}});
 renderSubjects();if(data.plan)renderPlan();
+try{const p=JSON.parse(localStorage.getItem('nirvo-profile')||'null');if(p?.cls&&map[p.cls]){$('smartClass').value=p.cls;$('smartBoard').value=p.board||'Kerala State';renderSubjects();}}catch{}
 try{const p=JSON.parse(localStorage.getItem('nirvo-profile')||'null');if(p?.cls&&map[p.cls]){$('smartClass').value=p.cls;$('smartBoard').value=p.board||'Kerala State';renderSubjects();}}catch{}
 })();
