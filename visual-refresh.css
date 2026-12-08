@@ -136,3 +136,12 @@ html[data-theme=night] .suite-flash,html[data-theme=night] .suite-metric{backgro
 html[data-theme=forest] .nirvo-welcome{background:radial-gradient(circle at 80% 12%,#5fb9a855,transparent 28%),linear-gradient(118deg,#153b35,#1d574e 60%,#1a6865);border-color:#2b695d}
 html[data-theme=forest] .nirvo-welcome h2{color:#fff}
 html[data-theme=forest] .welcome-card{background:linear-gradient(120deg,#e7f4ea,#eff8f1 70%,#e6f5f0)!important}
+
+/* Accessibility preferences: settings and operating-system motion preferences */
+html.reduce-motion *,html.reduce-motion *::before,html.reduce-motion *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+html[data-text-size="large"]{font-size:112.5%}
+html[data-text-size="large"] body{font-size:15px}
+html[data-text-size="large"] .welcome-text,html[data-text-size="large"] .nirvo-welcome p,html[data-text-size="large"] .nirvo-story-main p,html[data-text-size="large"] .suite-card p,html[data-text-size="large"] .life-card p{font-size:1.08em}
+@media(prefers-reduced-motion:reduce){html:not(.motion-override) *,html:not(.motion-override) *::before,html:not(.motion-override) *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@media(max-width:760px){.nirvo-welcome-actions a{flex:1 1 auto;justify-content:center}.nirvo-welcome-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.nirvo-welcome-actions a:last-child{grid-column:1/-1}.nirvo-app-nav{padding-inline:5px!important}.nirvo-nav-item{flex:1 0 62px!important;min-width:62px!important;gap:4px!important;flex-direction:column!important;justify-content:center!important;padding:4px 2px!important;font-size:9px!important}.nirvo-nav-icon{width:25px!important;height:25px!important}.nirvo-welcome{margin-inline:10px!important}.app main{padding-inline:12px!important}}
+@media(max-width:360px){.nirvo-app-nav{left:5px!important;right:5px!important}.nirvo-nav-item{flex-basis:56px!important;min-width:56px!important;font-size:8px!important}.nirvo-welcome-actions a{font-size:8px!important;padding-inline:6px!important}}
