@@ -40,13 +40,28 @@ $('suiteTimerStart').onclick=()=>{if(handle)return;handle=setInterval(()=>{remai
 $('suiteTimerReset').onclick=()=>{if(handle)clearInterval(handle);handle=null;remaining=25*60;draw();status('Timer reset.')};draw();$('suiteFocusCount').textContent=data.focus||0;
 }
 function video(){
- const cls=$('suiteVideoClass').value,board=$('suiteVideoBoard').value,sub=$('suiteVideoSubject').value;
- const q=[board,cls,sub,'lesson explanation'].join(' ');
- $('suiteVideoCaption').textContent='Suggested search: '+q+'. You can also paste a video URL below to play a specific lesson here.';
- $('suiteVideoSearch').onclick=()=>{const query=encodeURIComponent(q);const url='https://www.youtube.com/results?search_query='+query;window.open(url,'_blank','noopener,noreferrer');$('suiteVideoCaption').textContent='YouTube search opened for '+q+'. Choose a lesson on YouTube, then paste its URL below if you want to play it inside NIRVO.';status('Opened real YouTube search results in a new tab.');};
- $('suiteVideoLoad').onclick=()=>{const raw=$('suiteVideoUrl').value.trim();let id='';try{const u=new URL(raw);if(u.hostname.includes('youtu.be'))id=u.pathname.slice(1);else id=u.searchParams.get('v')||u.pathname.split('/').filter(Boolean).pop()}catch{}if(!/^[\w-]{11}$/.test(id)){status('Enter a valid YouTube video URL.');return}$('suiteVideoFrame').src='https://www.youtube-nocookie.com/embed/'+id;status('Video loaded inside NIRVO.')};
-
+ const query=()=>{
+  const cls=$('suiteVideoClass').value,board=$('suiteVideoBoard').value,sub=$('suiteVideoSubject').value,topic=$('suiteVideoTopic')?.value.trim()||'';
+  return [board,cls,sub,'lesson explanation',topic].filter(Boolean).join(' ');
+ };
+ const search=()=>{
+  const q=query(),url='https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+  window.open(url,'_blank','noopener,noreferrer');
+  $('suiteVideoCaption').textContent='YouTube results opened for: '+q+'. Choose any video directly on YouTube. Pasting a URL is optional.';
+  status('Opened YouTube search results. No video link is required.');
+ };
+ $('suiteVideoSearch').addEventListener('click',search);
+ ['suiteVideoClass','suiteVideoBoard','suiteVideoSubject'].forEach(id=>$(id).addEventListener('change',()=>{$('suiteVideoCaption').textContent='Ready to search: '+query()+'. Tap Search YouTube lessons.'}));
+ $('suiteVideoTopic')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();search()}});
+ $('suiteVideoLoad').onclick=()=>{
+  const raw=$('suiteVideoUrl').value.trim();let id='';
+  try{const u=new URL(raw);if(u.hostname==='youtu.be'||u.hostname.endsWith('.youtu.be'))id=u.pathname.split('/').filter(Boolean)[0]||'';else if(u.hostname.includes('youtube.com'))id=u.searchParams.get('v')||u.pathname.split('/').filter(Boolean).pop()||'';}catch{}
+  if(!/^[\\w-]{11}$/.test(id)){status('Enter a valid YouTube video URL.');return}
+  $('suiteVideoFrame').src='https://www.youtube-nocookie.com/embed/'+id;status('Video loaded inside NIRVO.');
+ };
+ $('suiteVideoCaption').textContent='Ready to search: '+query()+'. You do not need to paste a video link.';
 }
+
 function init(){
  if(!$('studentSuite'))return;
  if(data.day!==day()){data.tasks=[];data.day=day();save()}
