@@ -21,7 +21,7 @@ $('smartProgressSummary').textContent=data.marks.length?'Marks saved. Lower-scor
 }
 function renderSubjects(){
 subjects=map[$('smartClass').value]||map['Class 10'];
-$('smartSubjects').innerHTML=subjects.map(s=>'<button type="button" class="smart-subject-chip" data-sub="'+esc(s)+'" aria-pressed="false">'+esc(s)+'</button>').join('');
+const savedSubjects=(data.plan?.grade===$('smartClass').value?data.plan.subjects:[])||[];$('smartSubjects').innerHTML=subjects.map(s=>{const selected=savedSubjects.length?savedSubjects.includes(s):true;return '<button type="button" class="smart-subject-chip '+(selected?'selected':'')+'" data-sub="'+esc(s)+'" aria-pressed="'+selected+'">'+esc(s)+'</button>'}).join('');
 $('smartSubjects').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{const v=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(v));b.classList.toggle('selected',v)}));
 const opts=subjects.map(s=>'<option>'+esc(s)+'</option>').join('');
 $('markSubject').innerHTML=opts;$('answerSubject').innerHTML=opts;
@@ -41,8 +41,7 @@ if(focusOne&&focusTwo&&focusOne===focusTwo){alert('Choose two different science 
 const daily=Number($('smartHours').value),wake=min($('smartWake').value),schoolStart=min($('smartSchoolStart').value),schoolEnd=min($('smartSchoolEnd').value),workoutMinutes=Number($('smartWorkoutMinutes')?.value||0),workoutWhen=$('smartWorkoutWhen')?.value||'after',start=schoolEnd+35+(workoutMinutes&&workoutWhen==='after'?workoutMinutes+5:0),end=min($('smartBed').value)-35,morningAvailable=schoolStart-wake>=45,morningMinutes=morningAvailable?20:0,eveningDaily=Math.max(25,daily-morningMinutes);
 if(end<=start){alert('Adjust school finish and bedtime to create an evening study window.');return}
 const topics={};chosen.forEach(s=>topics[s]=[]);
-$('smartTopics').value.split('
-').map(x=>x.trim()).filter(Boolean).forEach(line=>{
+$('smartTopics').value.split('\n').map(x=>x.trim()).filter(Boolean).forEach(line=>{
 const m=line.match(/^(.+?)\s*[—:–-]\s*(.+)$/);
 const subject=m&&chosen.find(s=>s.toLowerCase()===m[1].trim().toLowerCase());
 if(subject)topics[subject].push(m[2].trim());else topics[chosen[0]].push(line);
@@ -80,8 +79,7 @@ $('smartClass').addEventListener('change',()=>{renderSubjects();const q=$('quizC
 $('buildSmartPlan').addEventListener('click',createPlan);
 $('downloadSmartPlan').addEventListener('click',()=>{
 if(!data.plan)return;const p=data.plan,lines=['NIRVO SMART STUDY PLAN',p.grade+' · '+p.board+' · '+p.language,'Subjects: '+p.subjects.join(', '),'Workout: '+(p.workoutMinutes||0)+' minutes ('+(p.workoutWhen||'not set')+')','','WEEKLY TIMETABLE',...p.week.flatMap(d=>['',d.day,...d.tasks.map(t=>t.from+'–'+t.to+' | '+t.subject+' | '+t.topic+' | '+t.minutes+' min')])];
-const a=document.createElement('a'),u=URL.createObjectURL(new Blob([lines.join('
-')],{type:'text/plain;charset=utf-8'}));a.href=u;a.download='nirvo-weekly-study-plan.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
+const a=document.createElement('a'),u=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));a.href=u;a.download='nirvo-weekly-study-plan.txt';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);
 });
 function preview(input,target){$(input).addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;if(!f.type.startsWith('image/'))return alert('Choose an image file.');const u=URL.createObjectURL(f);$(target).innerHTML='<img src="'+u+'" alt="Uploaded photo preview"><small class="smart-help">Private local preview only. Marks are not automatically read from this image.</small>'})}
 preview('progressPhoto','progressPhotoPreview');preview('answerPhoto','answerPhotoPreview');
@@ -108,6 +106,6 @@ $('smartWebSearch').disabled=false;
 }
 $('smartWebSearch').addEventListener('click',search);$('smartWebQuery').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();search()}});
 renderSubjects();if(data.plan)renderPlan();
-try{const p=JSON.parse(localStorage.getItem('nirvo-profile')||'null');if(p?.cls&&map[p.cls]){$('smartClass').value=p.cls;$('smartBoard').value=p.board||'Kerala State';renderSubjects();}}catch{}
-try{const p=JSON.parse(localStorage.getItem('nirvo-profile')||'null');if(p?.cls&&map[p.cls]){$('smartClass').value=p.cls;$('smartBoard').value=p.board||'Kerala State';renderSubjects();}}catch{}
+try{const p=JSON.parse(localStorage.getItem('nirvo-profile')||'null');if(p?.cls&&map[p.cls]){$('smartClass').value=p.cls;$('smartBoard').value=p.board||'Kerala State';$('smartHours').value=String(Math.max(60,Number(p.hours||2)*60));if(p.wake)$('smartWake').value=p.wake;if(p.schoolEnd)$('smartSchoolEnd').value=p.schoolEnd;if(p.bed)$('smartBed').value=p.bed;renderSubjects();if(Array.isArray(p.subjects)&&p.subjects.length){$('smartSubjects').querySelectorAll('[data-sub]').forEach(b=>{const on=p.subjects.includes(b.dataset.sub);b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on))})}}}catch{}
+document.addEventListener('nirvo:profile',event=>{const p=event.detail?.profile;if(!p)return;if(map[p.cls])$('smartClass').value=p.cls;$('smartBoard').value=p.board||'Kerala State';if(p.wake)$('smartWake').value=p.wake;if(p.schoolEnd)$('smartSchoolEnd').value=p.schoolEnd;if(p.bed)$('smartBed').value=p.bed;renderSubjects();if(Array.isArray(p.subjects)&&p.subjects.length)$('smartSubjects').querySelectorAll('[data-sub]').forEach(b=>{const on=p.subjects.includes(b.dataset.sub);b.classList.toggle('selected',on);b.setAttribute('aria-pressed',String(on))})});
 })();
