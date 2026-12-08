@@ -10,7 +10,7 @@ if(!Array.isArray(d.xpLedger))d.xpLedger=[];
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(d))}catch{status('Browser storage is full. Export or remove older records.')}};
 const status=t=>{const e=$('scStatus');if(e)e.textContent=t};
 const arena=()=>{try{const a=JSON.parse(localStorage.getItem('nirvo-sslc-arena-v1')||'[]');return Array.isArray(a)?a:[]}catch{return []}};
-const addXP=n=>{d.xp=(d.xp||0)+n;save()};
+const addXP=n=>{d.xp=Math.max(0,Number(d.xp)||0)+n;save()};
 const addXPOnce=(key,n)=>{if(d.xpLedger.includes(key))return;d.xpLedger.push(key);addXP(n)};
 function renderTop(){
  const el=$('scExamDate');el.value=d.examDate||'';
@@ -44,7 +44,7 @@ function renderDaily(){
 function renderAchievements(){
  const a=arena(),chapters=d.chapters||[],done=chapters.filter(x=>x.state==='done').length,reviewed=(d.mistakes||[]).filter(x=>x.fixed).length;
  const achievements=[['First step','Add your first chapter',chapters.length>=1],['Chapter champion','Complete 5 chapters',done>=5],['Halfway there','Complete 50% of listed chapters',chapters.length>0&&done/chapters.length>=.5],['Practice starter','Finish your first mock exam',a.length>=1],['Practice pro','Finish 5 mock exams',a.length>=5],['Learn from mistakes','Review 3 saved mistakes',reviewed>=3],['Daily focus','Complete a planned study task',d.completedDays.length>=1],['Consistent learner','Study on 5 different days',d.completedDays.length>=5]];
- $('scXP').textContent=d.xp||0;$('scAchievements').innerHTML=achievements.map(x=>'<div class="sc-badge '+(x[2]?'unlocked':'')+'"><b>'+(x[2]?'✓ ':'☆ ')+x[0]+'</b><small>'+x[1]+'</small></div>').join('');
+ const xp=Math.max(0,Number(d.xp)||0),level=Math.floor(xp/100)+1,within=xp%100;$('scXP').textContent=xp;let levelBox=$('scXPLevel');if(!levelBox){levelBox=document.createElement('div');levelBox.id='scXPLevel';levelBox.className='sc-xp-level';$('scXP').parentElement.insertAdjacentElement('afterend',levelBox)}levelBox.innerHTML='<div class="sc-xp-level-head"><b>Level '+level+'</b><small>'+within+' / 100 XP to Level '+(level+1)+'</small></div><div class="sc-xp-track"><i style="width:'+within+'%"></i></div>'+(xp>=100?'<small class="sc-xp-note">You are building a steady learning streak. Keep going!</small>':'<small class="sc-xp-note">Earn XP by completing chapters, study tasks, mistake reviews and practice exams.</small>');achievements.push(['XP Explorer','Earn 100 XP',xp>=100],['Dedicated learner','Earn 250 XP',xp>=250],['NIRVO Scholar','Earn 500 XP',xp>=500]);$('scAchievements').innerHTML=achievements.map(x=>'<div class="sc-badge '+(x[2]?'unlocked':'')+'"><b>'+(x[2]?'✓ ':'☆ ')+x[0]+'</b><small>'+x[1]+'</small></div>').join('');
 }
 function dbOpen(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('files'))r.result.createObjectStore('files',{keyPath:'id'})};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
 async function dbPut(file,meta){const db=await dbOpen();return new Promise((resolve,reject)=>{const tx=db.transaction('files','readwrite');tx.objectStore('files').put({...meta,blob:file});tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error)})}
@@ -88,10 +88,11 @@ function init(){
  if(!$('sslcCommand'))return;
  document.querySelectorAll('[data-weight-tab]').forEach(b=>b.addEventListener('click',()=>renderWeightage(b.dataset.weightTab)));renderWeightage('history');
  $('scExamDate').min=today();$('scExamDate').onchange=()=>{d.examDate=$('scExamDate').value;save();renderTop()};
- $('scAddChapter').onclick=()=>{const name=$('scChapterName').value.trim();if(!name)return status('Enter a chapter name first.');d.chapters.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),subject:$('scChapterSubject').value,name,state:'pending'});$('scChapterName').value='';save();renderAll();status('Chapter added to your tracker.')};
+ $('scAddChapter').onclick=()=>{const name=$('scChapterName').value.trim();if(!name)return status('Enter a chapter name first.');d.chapters.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()+Math.random()),subject:$('scChapterSubject').value,name,state:'pending'});$('scChapterName').value='';addXPOnce('chapter-added:'+d.chapters[d.chapters.length-1].id,2);save();renderAll();status('Chapter added to your tracker · +2 XP.')};
  $('scChapterFilter').onchange=renderChapters;
- $('scSaveMistake').onclick=()=>{const question=$('scMistakeQuestion').value.trim(),fix=$('scMistakeFix').value.trim();if(!question||!fix)return status('Add both the mistake and its correction.');d.mistakes.unshift({id:String(Date.now()),subject:$('scMistakeSubject').value,question,fix,fixed:false});$('scMistakeQuestion').value='';$('scMistakeFix').value='';save();renderMistakes();renderAchievements();status('Mistake saved. Review it after your next practice session.')};
+ $('scSaveMistake').onclick=()=>{const question=$('scMistakeQuestion').value.trim(),fix=$('scMistakeFix').value.trim();if(!question||!fix)return status('Add both the mistake and its correction.');const mistakeId=String(Date.now());d.mistakes.unshift({id:mistakeId,subject:$('scMistakeSubject').value,question,fix,fixed:false});addXPOnce('mistake-added:'+mistakeId,2);$('scMistakeQuestion').value='';$('scMistakeFix').value='';save();renderMistakes();renderAchievements();status('Mistake saved. Review it after your next practice session.')};
  $('scGeneratePlan').onclick=generatePlan;
+ document.addEventListener('nirvo:practice-complete',event=>{const attempt=event.detail;if(!attempt?.date)return;addXPOnce('arena:'+attempt.date,15);renderTop();renderAchievements();status('Practice exam completed · +15 XP. Your result is saved on this device.')});
  $('scSavePaper').onclick=async()=>{const input=$('scPaperFile'),f=input.files&&input.files[0];if(!f)return status('Choose a file first.');if(f.size>20*1024*1024)return status('Please choose a file smaller than 20 MB.');try{await dbPut(f,{id:String(Date.now()),name:f.name,subject:$('scPaperSubject').value,size:f.size,type:f.type,added:new Date().toISOString()});input.value='';renderPapers();status('Your file is saved in this browser only.')}catch{status('Could not save this file. Browser storage may be full or unavailable.')}};
  renderAll();renderPapers();
 }
