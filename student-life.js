@@ -21,6 +21,25 @@ function quote(){const l=$('lifeQuoteLanguage').value,list=quotes[l]||quotes.en;
 $('lifeQuoteLanguage').addEventListener('change',quote);quote();
 function idea(){const index=Math.floor(Math.random()*ideas.length);$('dailyIdea').textContent=ideas[index]}
 $('newDailyIdea').addEventListener('click',idea);idea();
+/* After-school reset checklist, saved locally for the current day */
+const resetStore='nirvo-after-school-reset-v1';
+const resetToday=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let resetData={day:resetToday(),items:{}};
+try{const saved=JSON.parse(localStorage.getItem(resetStore)||'{}');if(saved.day===resetToday())resetData={...resetData,...saved}}catch{}
+function renderReset(){
+ const checks=[...document.querySelectorAll('[data-reset]')];
+ checks.forEach(c=>c.checked=!!resetData.items[c.dataset.reset]);
+ const done=checks.filter(c=>c.checked).length;
+ $('lifeResetBar').style.width=(done/checks.length*100)+'%';
+ $('lifeResetProgressText').textContent=done+' of '+checks.length+' steps complete';
+ $('resetDateLabel').textContent='TODAY · '+done+'/'+checks.length;
+}
+document.querySelectorAll('[data-reset]').forEach(c=>c.addEventListener('change',()=>{
+ resetData.items[c.dataset.reset]=c.checked;
+ try{localStorage.setItem(resetStore,JSON.stringify(resetData))}catch{}
+ renderReset();
+}));
+renderReset();
 const plans={
 balanced:['5 min brisk walk in place','3 min gentle squats or sit-to-stands','3 min wall push-ups','4 min easy stretching'],
 walk:['2 min gentle warm-up','10 min comfortable walk or jog','3 min cool-down walk and stretches'],
