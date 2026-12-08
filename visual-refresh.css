@@ -1,0 +1,138 @@
+/* NIRVO visual refresh — premium, calm, responsive study workspace */
+:root{
+ --nirvo-ink:#142846;--nirvo-muted:#71819a;--nirvo-blue:#2769c8;--nirvo-cyan:#24b8c4;
+ --nirvo-border:rgba(210,222,239,.78);--nirvo-shadow:0 16px 42px rgba(28,55,94,.075);
+ --nirvo-shadow-hover:0 22px 52px rgba(28,55,94,.13);
+}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{background:radial-gradient(ellipse at 88% 2%,rgba(55,139,204,.08),transparent 28%),radial-gradient(ellipse at 4% 26%,rgba(39,105,200,.045),transparent 25%),var(--bg);color:var(--ink)}
+::selection{background:#cde5ff;color:#17365d}
+a,button,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #78b7f4;outline-offset:3px}
+.topbar{height:72px!important;background:rgba(255,255,255,.84)!important;backdrop-filter:blur(22px) saturate(1.4);border-bottom:1px solid rgba(215,226,240,.8)!important;box-shadow:0 5px 24px rgba(27,49,79,.035);padding-inline:clamp(18px,4vw,58px)!important}
+.wordmark img{transition:transform .25s ease,filter .25s ease}
+.wordmark:hover img{transform:translateY(-1px);filter:drop-shadow(0 5px 10px #3169cb24)}
+.nirvo-welcome{
+ position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:24px;
+ width:calc(100% - 230px);max-width:1440px;margin:20px 24px 0 206px;padding:clamp(24px,3vw,38px);
+ border:1px solid #263f65;border-radius:24px;color:#fff;
+ background:radial-gradient(circle at 82% 16%,rgba(49,176,203,.24),transparent 27%),radial-gradient(circle at 70% 110%,rgba(58,112,203,.38),transparent 38%),linear-gradient(118deg,#112442 0%,#18365e 55%,#17485b 100%);
+ box-shadow:0 22px 55px rgba(18,43,78,.17)
+}
+.nirvo-welcome:before{content:"";position:absolute;z-index:-1;width:310px;height:310px;right:8%;top:-205px;border:1px solid #8fd7ed55;border-radius:50%;box-shadow:0 0 0 30px #8fd7ed0b,0 0 0 62px #8fd7ed08}
+.nirvo-welcome:after{content:"N";position:absolute;z-index:-1;right:5%;bottom:-92px;font:800 260px/1 system-ui;color:#ffffff08;letter-spacing:-24px}
+.nirvo-welcome>div{max-width:560px;min-width:0}
+.nirvo-welcome .eyebrow{color:#9ec6e6;letter-spacing:2.1px}
+.nirvo-welcome h2{font:500 clamp(25px,3vw,38px)/1.14 var(--serif);letter-spacing:-.6px;color:#fff;margin:11px 0 8px}
+.nirvo-welcome h2 em{color:#77d9e0;font-style:normal}
+.nirvo-welcome p{color:#c0d1e5;font-size:12px;line-height:1.7;margin:5px 0}
+.nirvo-welcome .nirvo-welcome-memory{font-size:10px;color:#9fb4ce}
+.nirvo-welcome-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap;max-width:440px}
+.nirvo-welcome-actions a{display:inline-flex;align-items:center;min-height:38px;padding:9px 12px;border:1px solid #ffffff28;border-radius:11px;background:#ffffff0d;color:#e7f4ff;text-decoration:none;font-size:10px;font-weight:700;backdrop-filter:blur(10px);transition:transform .2s ease,background .2s ease,border-color .2s ease}
+.nirvo-welcome-actions a:hover{transform:translateY(-2px);background:#ffffff1b;border-color:#9de4ed75}
+.study-menu>summary{border-radius:12px!important;background:#f5f8fd!important;border-color:#e0e9f5!important;padding:11px 15px!important}
+.study-menu-links{border-radius:16px!important;padding:10px!important;box-shadow:0 22px 60px rgba(18,43,78,.16)!important}
+.study-menu-links a{border-radius:9px!important;font-size:11px!important}
+.app main{padding-top:24px}
+.welcome{padding:20px 0 24px!important}
+.welcome h1{font-size:clamp(36px,4vw,54px)!important;letter-spacing:-1.5px!important}
+.welcome h1 em{background:linear-gradient(90deg,#2b71cf,#24aebd);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.welcome-text{font-size:12px!important;line-height:1.7}
+.breadcrumb,.eyebrow{letter-spacing:1.8px}
+.metrics{gap:14px!important}
+.metric-card,.quick-card,.panel,.welcome-card,.nirvo-story,.sslc-module,.sslc-learn-hub,.sslc-arena,.life-card,.student-suite,.suite-card,.document-panel,.provided-downloads,.nirvo-global-search{
+ border-radius:18px!important;border-color:var(--nirvo-border)!important;box-shadow:0 8px 28px rgba(25,52,89,.045)
+}
+.metric-card{position:relative;overflow:hidden;min-height:116px!important;padding:19px!important;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.metric-card:after{content:"";position:absolute;width:86px;height:86px;right:-36px;bottom:-48px;border:1px solid #6e9ed21c;border-radius:50%;box-shadow:0 0 0 12px #6e9ed20a}
+.metric-card:hover,.quick-card:hover,.panel:hover,.life-card:hover,.suite-card:hover{transform:translateY(-3px);box-shadow:var(--nirvo-shadow-hover);border-color:#bfd2eb!important}
+.metric-card>b{font-size:clamp(17px,1.7vw,22px)!important}
+.metric-icon{width:34px!important;height:34px!important;border-radius:11px!important}
+.hero-grid{gap:16px!important;margin-top:15px!important}
+.welcome-card{position:relative;isolation:isolate;overflow:hidden;min-height:285px!important;border-radius:21px!important;padding:clamp(22px,3vw,36px)!important;background:radial-gradient(circle at 86% 16%,#d4e8f7 0,transparent 30%),linear-gradient(120deg,#f7faff,#edf4ff 65%,#e9f8f8)!important;border-color:#dbe7f5!important}
+.welcome-card:after{content:"";position:absolute;z-index:-1;right:-45px;bottom:-125px;width:300px;height:300px;border:1px solid #79a9d133;border-radius:50%;box-shadow:0 0 0 28px #79a9d10d,0 0 0 58px #79a9d10a}
+.welcome-card h2{font-size:clamp(27px,3vw,36px)!important;letter-spacing:-.6px!important}
+.quick-card{padding:22px!important}
+.quick-link{padding:12px 0!important;transition:padding .18s ease}
+.quick-link:hover{padding-left:5px!important}
+.quick-icon{width:34px!important;height:34px!important;border-radius:11px!important}
+.panel{padding:clamp(18px,2.1vw,26px)!important}
+.panel h2,.download-heading h2,.document-panel h2{font-size:clamp(22px,2.4vw,29px)!important}
+.input-field input,.input-field select,.suite-field input,.suite-field select,.suite-field textarea,.chat-compose textarea,.nirvo-search-control input{min-height:42px!important;border-radius:11px!important;border-color:#dce5f0!important;background:#fbfdff!important;transition:border-color .2s ease,box-shadow .2s ease}
+.input-field input:focus,.input-field select:focus,.suite-field input:focus,.suite-field select:focus,.suite-field textarea:focus{border-color:#75a6df!important;box-shadow:0 0 0 4px #3678ca15!important}
+.button,.primary,.suite-btn,.life-button,.nirvo-story-link,.nirvo-search-control button{border-radius:11px!important;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+.button.primary,.primary,.suite-btn:not(.secondary),.life-button,.nirvo-search-control button{background:linear-gradient(110deg,#2867c5,#248da9)!important;box-shadow:0 7px 17px #2867c526}
+.button.primary:hover,.primary:hover,.suite-btn:hover,.life-button:hover{transform:translateY(-2px);filter:saturate(1.12);box-shadow:0 11px 23px #2867c535}
+.subject-chip,.life-music-choice,.theme-choice,.life-reset-list label,.suite-item{border-radius:11px!important}
+.download-card{border-radius:15px!important;padding:12px!important;transition:transform .2s ease,box-shadow .2s ease}
+.download-card:hover{transform:translateY(-3px);box-shadow:var(--nirvo-shadow)}
+.file-art{border-radius:11px!important}
+.ai-section{border-radius:22px!important;background:radial-gradient(circle at 15% 0,#254a76,transparent 40%),linear-gradient(120deg,#122440,#173d58)!important;box-shadow:0 18px 44px #142b4a20}
+.chat-panel{border-radius:15px!important}
+.nirvo-story{border-radius:21px!important;padding:clamp(22px,3.2vw,38px)!important}
+.nirvo-story-side{border-radius:16px!important;background:radial-gradient(circle at 90% 10%,#2d7182,transparent 35%),linear-gradient(145deg,#122540,#1b4260)!important}
+.service-notice{border-radius:13px!important;padding:13px 16px!important}
+.life-card{padding:clamp(17px,2.2vw,26px)!important}
+.student-suite{padding:clamp(18px,3vw,32px)!important}
+.suite-card{transition:transform .22s ease,box-shadow .22s ease}
+.suite-card h3{font-size:17px!important}
+.suite-flash{border:1px solid #dce8f6;border-radius:15px!important;background:linear-gradient(140deg,#f2f7ff,#eefafa)!important}
+.suite-metric{border:1px solid #e1eaf5;border-radius:13px!important}
+.suite-progress,.life-reset-progress{height:8px!important;border-radius:99px!important}
+.suite-progress span,.life-reset-progress span{background:linear-gradient(90deg,#2b70cf,#20b5bd)!important}
+.settings-dialog{border-radius:22px!important;padding:clamp(18px,3vw,28px)!important;box-shadow:0 30px 100px #08172d55!important}
+.layout-option{display:grid;gap:7px;padding:13px 0 8px;font-size:11px;font-weight:700;color:var(--ink2)}
+.layout-option select{min-height:42px;padding:9px 11px;border:1px solid var(--line);border-radius:11px;background:var(--paper);color:var(--ink);font:inherit}
+.layout-option small{font-size:9px;font-weight:400;color:var(--muted)}
+footer{border-top-color:var(--line)!important}
+.nirvo-app-nav{border-radius:20px!important;background:rgba(255,255,255,.88)!important;box-shadow:0 20px 52px rgba(20,45,80,.11)!important;border-color:#dce7f4!important}
+.nirvo-nav-item{min-height:44px!important;border-radius:12px!important;font-size:11px!important}
+.nirvo-nav-item.active{background:linear-gradient(110deg,#e6f0ff,#f0f8ff)!important;color:#205da8!important}
+.nirvo-nav-icon{width:29px!important;height:29px!important;border-radius:10px!important}
+#nirvoFocusOverlay{backdrop-filter:blur(22px)}
+@keyframes nirvoSoftFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.orbit-center{animation:nirvoSoftFloat 5s ease-in-out infinite}
+.orbit-star{animation:nirvoSoftFloat 4s ease-in-out infinite}
+@media(max-width:1050px){
+ .nirvo-welcome{width:auto;margin:15px 18px 0;padding:24px;flex-wrap:wrap}
+ .nirvo-welcome-actions{justify-content:flex-start;max-width:none}
+}
+@media(max-width:760px){
+ .topbar{height:62px!important;padding:0 14px!important}
+ .nirvo-welcome{margin:12px 12px 0;padding:21px 18px;border-radius:18px;gap:15px}
+ .nirvo-welcome h2{font-size:27px}
+ .nirvo-welcome-actions{gap:7px}
+ .nirvo-welcome-actions a{min-height:40px;padding:9px 10px;font-size:9px}
+ .app main{padding-top:16px}
+ .welcome{padding:14px 0 18px!important}
+ .welcome h1{font-size:35px!important}
+ .metrics{gap:9px!important}
+ .metric-card{min-height:100px!important;padding:13px!important}
+ .hero-grid{gap:11px!important}
+ .welcome-card{min-height:250px!important;padding:20px 17px!important}
+ .panel{padding:16px!important}
+ .nirvo-app-nav{border-radius:18px!important;background:rgba(255,255,255,.94)!important}
+}
+@media(max-width:390px){
+ .nirvo-welcome{margin-inline:9px;padding:18px 15px}
+ .nirvo-welcome h2{font-size:24px}
+ .nirvo-welcome-actions a{font-size:8px;padding:8px}
+ .welcome h1{font-size:31px!important}
+ .metric-card>b{font-size:14px!important}
+ .metric-label{font-size:7px!important}
+ .top-right .sign-in-trigger{font-size:9px;padding:8px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+html[data-theme=night] body{background:radial-gradient(ellipse at 88% 2%,#28456b44,transparent 32%),var(--bg)}
+html[data-theme=night] .topbar,html[data-theme=night] .nirvo-app-nav{background:rgba(24,35,56,.9)!important;border-color:#33445f!important}
+html[data-theme=night] .nirvo-welcome{background:radial-gradient(circle at 82% 16%,#1e657c66,transparent 28%),linear-gradient(118deg,#0c172a,#152b48 60%,#12414d);border-color:#304764}
+html[data-theme=night] .nirvo-welcome h2{color:#f5f8ff}
+html[data-theme=night] .nirvo-welcome p{color:#bdcce0}
+html[data-theme=night] .nirvo-welcome-actions a{color:#e8f4ff;background:#ffffff0b;border-color:#ffffff24}
+html[data-theme=night] .welcome-card{background:linear-gradient(120deg,#1b2b44,#202d42)!important;border-color:var(--line)!important}
+html[data-theme=night] .suite-flash,html[data-theme=night] .suite-metric{background:#223553!important;color:#edf3ff}
+html[data-theme=forest] .nirvo-welcome{background:radial-gradient(circle at 80% 12%,#5fb9a855,transparent 28%),linear-gradient(118deg,#153b35,#1d574e 60%,#1a6865);border-color:#2b695d}
+html[data-theme=forest] .nirvo-welcome h2{color:#fff}
+html[data-theme=forest] .welcome-card{background:linear-gradient(120deg,#e7f4ea,#eff8f1 70%,#e6f5f0)!important}
