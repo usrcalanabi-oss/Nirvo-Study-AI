@@ -1,5 +1,5 @@
 /* NIRVO Study AI offline-first app shell. */
-const CACHE_NAME='nirvo-study-shell-v3';
+const CACHE_NAME='nirvo-study-shell-v4';
 const APP_SHELL_URL=new URL('./',self.registration.scope).href;
 const OFFLINE_URL=new URL('offline.html',self.registration.scope).href;
 
