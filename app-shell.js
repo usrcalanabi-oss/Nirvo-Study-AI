@@ -70,6 +70,12 @@
     header.insertAdjacentElement('afterend', nav);
 
     const all = new Set();
+    // The personalised welcome strip sits above <main>, so manage it too.
+    const welcomeStrip = document.getElementById('nirvoWelcome');
+    if (welcomeStrip) {
+      welcomeStrip.dataset.nirvoPage = 'home';
+      all.add(welcomeStrip);
+    }
     groups.forEach(g => g.selectors.forEach(sel => {
       const el = main.querySelector(sel);
       if (el && main.contains(el) && el.parentElement === main) {
