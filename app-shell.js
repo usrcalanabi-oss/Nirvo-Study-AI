@@ -8,7 +8,7 @@
     const focus = document.createElement('section');
     focus.className = 'nirvo-focus-room';
     focus.dataset.nirvoPage = 'focus';
-    focus.id = 'focusStudio';
+    focus.id = 'focusRoom';
     focus.innerHTML = `
       <div class="focus-hero">
         <div class="focus-hero-copy">
@@ -51,12 +51,15 @@
       { id:'home', label:'Home', icon:'⌂', selectors:['.welcome','.service-notice','.metrics','.hero-grid','#aboutNirvo'] },
       { id:'planner', label:'Exam planner', icon:'▦', selectors:['.workspace-grid'] },
       { id:'smart', label:'Smart plan', icon:'◷', selectors:['#smartStudy'] },
-      { id:'learn', label:'SSLC Library', icon:'▤', selectors:['#sslcLearnHub','#sslcModule','#pdfLibrary'] },
+      { id:'command', label:'SSLC Command', icon:'★', selectors:['#sslcCommand','.sc-weightage'] },
+      { id:'learn', label:'SSLC Library', icon:'▤', selectors:['#sslcLearnHub','#sslcModule','#nirvoSslcBank','#pdfLibrary'] },
       { id:'practice', label:'Practice', icon:'◎', selectors:['#sslcArena','#quiz','#recallLab'] },
       { id:'life', label:'Student life', icon:'✦', selectors:['#lifeHub'] },
+      { id:'toolkit', label:'Student Toolkit', icon:'✧', selectors:['#studentSuite'] },
       { id:'ai', label:'Study AI', icon:'✳', selectors:['#tutor','.document-panel'] },
       { id:'focus', label:'Focus Studio', icon:'◉', selectors:['.nirvo-focus-room'] },
       { id:'library', label:'Downloads', icon:'⇩', selectors:['#downloads','#term2-plans'] },
+      { id:'settings', label:'My data', icon:'⚙', selectors:['.nirvo-backup-tools'] },
       { id:'contact', label:'Contact', icon:'↗', selectors:['.nirvo-contact-page'] }
     ];
 
@@ -74,9 +77,16 @@
         all.add(el);
       }
     }));
+    // Put every remaining top-level section into a page so no module leaks
+    // onto Home or remains visible across unrelated navigation tabs.
+    [...main.querySelectorAll(':scope > section')].forEach(el => {
+      if (all.has(el)) return;
+      el.dataset.nirvoPage = 'toolkit';
+      all.add(el);
+    });
 
-    const pageNames={home:'Home',planner:'Exam planner',smart:'Smart study plan',learn:'SSLC learning library',practice:'Practice arena',life:'Student life',ai:'Study AI',focus:'Focus Studio',library:'Downloads',contact:'Contact'};
-    const hashMap = {overview:'home',planner:'planner',smartStudy:'smart',sslcLearnHub:'learn',sslcModule:'learn',sslcArena:'practice',quiz:'practice',recallLab:'practice',lifeHub:'life',tutor:'ai',downloads:'library',pdfLibrary:'learn','term2-plans':'library',aboutNirvo:'home',focusStudio:'focus',focus:'focus',contact:'contact'};
+    const pageNames={home:'Home',planner:'Exam planner',smart:'Smart study plan',command:'SSLC Command Centre',learn:'SSLC learning library',practice:'Practice arena',life:'Student life',toolkit:'Student Toolkit',ai:'Study AI',focus:'Focus Studio',library:'Downloads',settings:'My data',contact:'Contact'};
+    const hashMap = {overview:'home',planner:'planner',smartStudy:'smart',sslcCommand:'command','sc-weightage':'command',sslcLearnHub:'learn',sslcModule:'learn',nirvoSslcBank:'learn',sslcArena:'practice',quiz:'practice',recallLab:'practice',lifeHub:'life',dailyPulse:'life',dailyKnowledge:'life',entertainment:'life',studentSuite:'toolkit',tutor:'ai',downloads:'library',pdfLibrary:'learn','term2-plans':'library',aboutNirvo:'home',focusRoom:'focus',contact:'contact'};
     const show = (id, updateHash=true) => {
       const page = groups.some(g=>g.id===id) ? id : 'home';
       all.forEach(el => {
