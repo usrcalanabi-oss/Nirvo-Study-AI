@@ -109,8 +109,10 @@
     }catch(error){status.textContent='Storage error: '+error.message;}
     input.value='';
   }
+  const weightage=root.querySelector('#sc-weightage');
+  function syncWeightage(){if(weightage)weightage.hidden=activeGrade!=='10';}
   function openClass(grade){
-    activeGrade=grade;home.hidden=true;page.hidden=false;gradeTitle.textContent='Class '+grade;
+    activeGrade=grade;home.hidden=true;page.hidden=false;gradeTitle.textContent='Class '+grade;syncWeightage();
     count.textContent=subjects[grade].length+' SUBJECTS';
     subjectSelect.innerHTML='<option value="all">All subjects</option>'+subjects[grade].map(s=>'<option value="'+esc(s)+'">'+esc(s)+'</option>').join('');
     searchInput.value='';viewer.hidden=true;render();
@@ -128,7 +130,7 @@
   }
 
   home.addEventListener('click',e=>{const tile=e.target.closest('[data-grade]');if(tile)openClass(tile.dataset.grade);});
-  $('libraryBack').addEventListener('click',()=>{revokeUrl();page.hidden=true;home.hidden=false;viewer.hidden=true;count.textContent='5 CLASSES';home.scrollIntoView({behavior:'smooth',block:'start'});});
+  $('libraryBack').addEventListener('click',()=>{revokeUrl();page.hidden=true;home.hidden=false;viewer.hidden=true;if(weightage)weightage.hidden=true;count.textContent='5 CLASSES';home.scrollIntoView({behavior:'smooth',block:'start'});});
   $('libraryCloseEmbed').addEventListener('click',()=>{revokeUrl();viewer.hidden=true;});
   results.addEventListener('click',e=>{const b=e.target.closest('[data-subject][data-kind]');if(b)showResource(b.dataset.subject,b.dataset.kind);});
   viewer.addEventListener('click',async e=>{
