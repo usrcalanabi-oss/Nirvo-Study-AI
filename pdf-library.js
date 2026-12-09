@@ -18,6 +18,7 @@
   };
   const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   let activeGrade='10',activeSubject='',activeKind='notes',activeObjectUrl=null,dbPromise=null;
+  viewer.innerHTML='<div class="library-embed-head"><div><span class="eyebrow">NIRVO STUDY SPACE</span><h4 id="libraryEmbedTitle">Study resources</h4><p>Upload, organise and open your own PDFs without leaving NIRVO.</p></div><button type="button" id="libraryCloseEmbed" class="library-back">Close ✕</button></div><div class="library-embed-tabs" role="tablist" aria-label="Study resource category"><button type="button" data-kind="notes" class="active" role="tab" aria-selected="true">NIRVO Notes</button><button type="button" data-kind="textbook" role="tab" aria-selected="false">Textbook PDFs</button><button type="button" data-kind="practice" role="tab" aria-selected="false">Practice</button></div><div id="nirvoLocalResourceContent" class="nirvo-local-resource-content" aria-live="polite"></div>';
   const note=root.querySelector('.pdf-library-note');
   if(note)note.textContent='Add your own permitted study PDFs by class, subject and medium. Files are saved privately in this browser and can be opened again offline on this device. They are not uploaded to a NIRVO server or synced across devices.';
 
